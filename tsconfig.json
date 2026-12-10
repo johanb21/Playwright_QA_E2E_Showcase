@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "target": "es2022",
+    "lib": ["es2022", "dom"],
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    "types": ["node"],
+    "strict": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "noEmit": true
+  },
+  "include": ["playwright.config.ts", "api/**/*.ts", "components/**/*.ts", "fixtures/**/*.ts", "models/**/*.ts", "pages/**/*.ts", "tests/**/*.ts", "utils/**/*.ts", "test-data/**/*.ts", "test-data/**/*.json"]
+}

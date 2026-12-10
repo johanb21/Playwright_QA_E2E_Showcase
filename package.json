@@ -1,0 +1,23 @@
+{
+  "name": "playwright_qa_e2e_showcase",
+  "version": "1.0.0",
+  "description": "This is a Showcase of an End-to-End and API Automated Testing Solution made in Playwright/Typescript.",
+  "author": "Johan Brenes Hernandez",
+  "type": "commonjs",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:api": "playwright test --project=api",
+    "test:ui": "playwright test --project=ui",
+    "test:ui:headed": "playwright test --project=ui --headed",
+    "test:ui-mode": "playwright test --ui",
+    "report": "playwright show-report reports/html",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2"
+  }
+}
