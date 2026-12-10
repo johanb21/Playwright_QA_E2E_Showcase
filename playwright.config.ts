@@ -27,7 +27,7 @@ export default defineConfig({
   use: {
     // page.getByTestId('x') resolves to [data-test="x"], the attribute SauceDemo uses.
     testIdAttribute: 'data-test',
-    trace: 'retain-on-failure',
+    trace: 'on-first-retry',
     screenshot: 'only-on-failure',
     video: 'off',
   },

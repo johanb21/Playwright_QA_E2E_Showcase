@@ -1,0 +1,14 @@
+{
+  "booking": {
+    "firstname": "Valeria",
+    "lastname": "Montes",
+    "totalprice": 480,
+    "depositpaid": true,
+    "bookingdates": {
+      "checkin": "2027-03-01",
+      "checkout": "2027-03-05"
+    },
+    "additionalneeds": "Late checkout"
+  },
+  "newCheckout": "2027-03-09"
+}
