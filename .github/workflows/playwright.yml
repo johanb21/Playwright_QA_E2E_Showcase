@@ -13,7 +13,6 @@ concurrency:
 
 permissions:
   contents: read
-  checks: write # dorny/test-reporter publishes the JUnit results as a check run
 
 jobs:
   test:
@@ -49,11 +48,3 @@ jobs:
           name: playwright-html-report
           path: reports/html
           retention-days: 14
-
-      - name: Publish test results to GitHub
-        if: ${{ !cancelled() }}
-        uses: dorny/test-reporter@v3
-        with:
-          name: Playwright results
-          path: reports/junit/*.xml
-          reporter: java-junit

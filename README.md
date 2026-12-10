@@ -40,7 +40,7 @@ npm ci
 
 | Package | Purpose |
 |---|---|
-| `@playwright/test` | Test runner, assertions, fixtures, API client and HTML/JUnit reporters |
+| `@playwright/test` | Test runner, assertions, fixtures, API client and HTML/GitHub reporters |
 | `typescript`, `@types/node` | TypeScript compiler and Node type definitions |
 
 **3. Install the browser**
@@ -118,9 +118,8 @@ Every run produces:
 
 1. installs the dependencies and Chromium;
 2. runs the type check;
-3. runs all specs headless;
-4. uploads the HTML report as an artifact;
-5. publishes the JUnit results as a GitHub check.
+3. runs all specs headless, with failures annotated inline by Playwright's `github` reporter;
+4. uploads the HTML report as an artifact.
 
 ---
 
