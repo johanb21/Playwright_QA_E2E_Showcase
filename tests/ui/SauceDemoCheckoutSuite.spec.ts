@@ -46,7 +46,6 @@ test.describe('SauceDemo: Checkout Test Suite', () => {
     await expect(page).toHaveURL(checkoutOverviewPage.getUrl());
     await expect(checkoutOverviewPage.header.getTitle()).toBeVisible();
 
-    //Validating that only the selected products reach the order summary.
     await expect(checkoutOverviewPage.lineItems.getItems()).toHaveCount(selectedProducts.length);
     for (const product of selectedProducts) {
       //Validating that the correct product is added.
