@@ -149,6 +149,7 @@ The framework is mainly based on the Page Object Model automation design pattern
 │   ├── api/                          Test data for: Booking objects and API credentials
 │   ├── ui/                           Test data for: SauceDemo Users and checkout Customer
 │   └── index.ts                      Typed loaders that hand each test an isolated copy of the data
+├── evidences/                        Screenshots attached to the Manual QA Bug Report
 └── utils/
     ├── api.ts                        Restful-Booker API context setup (endpoints, status codes, headers)
     ├── env.ts                        Base URLs of both applications
@@ -281,42 +282,62 @@ Also took advantage of Playwright's native reporters, including list, html, and 
 
 > Completed from manual exploratory testing of SauceDemo with `problem_user`.
 
-*Bug #1*
-| Field | Value |
-|---|---|
-| **Title** |  |
-| **Description** | |
-| **Steps to Reproduce** | |
-| **Expected Result** | |
-| **Actual Result** | |
-| **Severity** | |
+### Bug #1
 
-*Bug #2*
 | Field | Value |
 |---|---|
-| **Title** |  |
-| **Description** | |
-| **Steps to Reproduce** | |
-| **Expected Result** | |
-| **Actual Result** | |
-| **Severity** | |
+| **Title** | Product images are not rendered on the Inventory (main Products) page |
+| **Description** | When `problem_user` logs into the application, the expected product images are not rendered on the landing page. |
+| **Preconditions** | User: `problem_user` |
+| **Steps to Reproduce** | 1. Log in to the application with `problem_user`.<br>2. Wait to be redirected to the landing page.<br>3. Check whether the product images are rendered correctly. |
+| **Expected Result** | Each product shows its correct product image. |
+| **Actual Result** | All products show a placeholder image instead of their product images. |
+| **Severity** | **Medium**: the user cannot identify the product they want by its image. |
+| **Evidence** | [bug-1-product-images-not-rendered.png](evidences/bug-1-product-images-not-rendered.png) |
 
-*Bug #3*
-| Field | Value |
-|---|---|
-| **Title** |  |
-| **Description** | |
-| **Steps to Reproduce** | |
-| **Expected Result** | |
-| **Actual Result** | |
-| **Severity** | |
+![Bug #1: placeholder images on the Products page](evidences/bug-1-product-images-not-rendered.png)
 
-*Bug #4*
+### Bug #2
+
 | Field | Value |
 |---|---|
-| **Title** |  |
-| **Description** | |
-| **Steps to Reproduce** | |
-| **Expected Result** | |
-| **Actual Result** | |
-| **Severity** | |
+| **Title** | Products on the Inventory (main Products) page open the wrong Product page |
+| **Description** | When `problem_user` clicks a product on the landing page, they are redirected to the wrong Product page. |
+| **Preconditions** | User: `problem_user` |
+| **Steps to Reproduce** | 1. Log in to the application with `problem_user`.<br>2. Click a product on the landing page.<br>3. Wait to be redirected to the Product page.<br>4. Check whether it is the Product page of the product that was clicked. |
+| **Expected Result** | The user is redirected to the Product page of the product they clicked. |
+| **Actual Result** | The user is redirected to a different product's page (e.g. clicking *Sauce Labs Bike Light* opens *Sauce Labs Bolt T-Shirt*). |
+| **Severity** | **High**: the functionality is disrupted; the user cannot open the product they want, though they can still add products to the cart. |
+| **Evidence** | [bug-2-incorrect-product-page-redirect.png](evidences/bug-2-incorrect-product-page-redirect.png) |
+
+![Bug #2: clicking a product opens the wrong Product page](evidences/bug-2-incorrect-product-page-redirect.png)
+
+### Bug #3
+
+| Field | Value |
+|---|---|
+| **Title** | Last Name input on the Checkout: Your Information screen cannot be filled |
+| **Description** | When `problem_user` fills in the checkout form, characters typed in the Last Name input clear the First Name input and are typed there instead. |
+| **Preconditions** | User: `problem_user` |
+| **Steps to Reproduce** | 1. Log in to the application with `problem_user`.<br>2. Add a product to the cart from the landing page.<br>3. Click the cart icon in the upper-right corner.<br>4. On the Cart screen, click **Checkout**.<br>5. Type a value in the Last Name input. |
+| **Expected Result** | The user can fill in the checkout form and continue to the next step of checkout. |
+| **Actual Result** | Nothing can be typed in the Last Name input: each character clears the First Name input and is typed there instead. |
+| **Severity** | **Critical**: the user is completely blocked from completing the order and payment workflow. |
+| **Evidence** | [bug-3-lastname-input-fills-firstname.png](evidences/bug-3-lastname-input-fills-firstname.png) |
+
+![Bug #3: Last Name input writes into First Name](evidences/bug-3-lastname-input-fills-firstname.png)
+
+### Bug #4
+
+| Field | Value |
+|---|---|
+| **Title** | Footer is misaligned on wide viewports |
+| **Description** | When `problem_user` uses a viewport wider than 3000px, the footer is misaligned. |
+| **Preconditions** | User: `problem_user` |
+| **Steps to Reproduce** | 1. Log in to the application with `problem_user`.<br>2. Change the viewport width to more than 3000px.<br>3. Check the footer's position. |
+| **Expected Result** | The footer stays at the bottom of the page on every viewport. |
+| **Actual Result** | The footer is misaligned on viewports wider than 3000px. |
+| **Severity** | **Low**: visual defect only; no functionality is disrupted. |
+| **Evidence** | [bug-4-footer-misaligned-wide-viewport.png](evidences/bug-4-footer-misaligned-wide-viewport.png) |
+
+![Bug #4: footer misaligned at a 3500px-wide viewport](evidences/bug-4-footer-misaligned-wide-viewport.png)
